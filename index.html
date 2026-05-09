@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SupersinProperty — Premium Real Estate in Singapore</title>
+  <meta name="description"
+    content="Find your dream home in Singapore with Bonnie Tian Jun, your expert Real Estate Consultant. 5.0-star rated service.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: '#0C0C0E',
+            darkAlt: '#141416',
+            gold: '#C9A96E',
+            goldLight: '#E2CB94',
+            goldDark: '#A8863F',
+          },
+          fontFamily: {
+            heading: ['Space Grotesk', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0C0C0E;
+      color: #fff;
+      overflow-x: hidden
+    }
+
+    ::selection {
+      background: #C9A96E;
+      color: #0C0C0E
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0C0C0E
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #C9A96E;
+      border-radius: 3px
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-10px)
+      }
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: -200% center
+      }
+
+      100% {
+        background-position: 200% center
+      }
+    }
+
+    @keyframes pulseGold {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(201, 169, 110, 0.4)
+      }
+
+      50% {
+        box-shadow: 0 0 0 10px rgba(201, 169, 110, 0)
+      }
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-4px)
+      }
+    }
+
+    .anim-up {
+      animation: fadeInUp .8s cubic-bezier(.22, 1, .36, 1) forwards;
+      opacity: 0
+    }
+
+    .d1 {
+      animation-delay: .1s
+    }
+
+    .d2 {
+      animation-delay: .2s
+    }
+
+    .d3 {
+      animation-delay: .3s
+    }
+
+    .d4 {
+      animation-delay: .4s
+    }
+
+    .d5 {
+      animation-delay: .5s
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, .03);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, .08)
+    }
+
+    .glass-gold {
+      background: rgba(201, 169, 110, .05);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(201, 169, 110, .15)
+    }
+
+    .grad-text {
+      background: linear-gradient(180deg, #F7E7CE 0%, #C9A96E 60%, #A8863F 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text
+    }
+
+    .shimmer-btn {
+      background: linear-gradient(110deg, #C9A96E 0%, #E2CB94 25%, #C9A96E 50%, #E2CB94 75%, #C9A96E 100%);
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite
+    }
+
+    .card-h {
+      transition: all .4s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .card-h:hover {
+      transform: translateY(-6px);
+      border-color: rgba(201, 169, 110, .3);
+      box-shadow: 0 20px 60px rgba(201, 169, 110, .08)
+    }
+
+    .hero-overlay {
+      background: linear-gradient(135deg, rgba(12, 12, 14, .93) 0%, rgba(12, 12, 14, .78) 50%, rgba(12, 12, 14, .6) 100%)
+    }
+
+    .sr {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all .8s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .sr.vis {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #C9A96E !important;
+      box-shadow: 0 0 0 2px rgba(201, 169, 110, .15)
+    }
+
+    select option {
+      background: #141416;
+      color: #fff
+    }
+
+    .icon-svg {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      vertical-align: middle
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SVG Sprite (hidden) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path
+        d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path
+        d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <rect width="20" height="16" x="2" y="4" rx="2" />
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7" />
+    </symbol>
+    <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0Z" />
+      <circle cx="12" cy="10" r="3" />
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10" />
+      <polyline points="12 6 12 12 16 14" />
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8" />
+      <path d="m21 21-4.3-4.3" />
+    </symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M5 12h14" />
+      <path d="m12 5 7 7-7 7" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M20 6 9 17l-5-5" />
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <line x1="4" x2="20" y1="12" y2="12" />
+      <line x1="4" x2="20" y1="6" y2="6" />
+      <line x1="4" x2="20" y1="18" y2="18" />
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </symbol>
+    <symbol id="i-chevron-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="m15 18-6-6 6-6" />
+    </symbol>
+    <symbol id="i-chevron-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="m9 18 6-6-6-6" />
+    </symbol>
+    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="m22 2-7 20-4-9-9-4Z" />
+      <path d="M22 2 11 13" />
+    </symbol>
+    <symbol id="i-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+    </symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+      <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+    </symbol>
+    <symbol id="i-user-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <polyline points="16 11 18 13 22 9" />
+    </symbol>
+    <symbol id="i-office" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <rect width="16" height="20" x="4" y="2" rx="2" ry="2" />
+      <path d="M9 22v-4h6v4" />
+      <path d="M8 6h.01" />
+      <path d="M16 6h.01" />
+      <path d="M12 6h.01" />
+      <path d="M12 10h.01" />
+      <path d="M12 14h.01" />
+      <path d="M16 10h.01" />
+      <path d="M16 14h.01" />
+      <path d="M8 10h.01" />
+      <path d="M8 14h.01" />
+    </symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <line x1="18" x2="18" y1="20" y2="10" />
+      <line x1="12" x2="12" y1="20" y2="4" />
+      <line x1="6" x2="6" y1="20" y2="14" />
+    </symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+    </symbol>
+  </svg>
+
+  <!-- ====== SOCIAL FLOAT ====== -->
+  <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 max-md:bottom-[76px] max-md:right-4">
+    <a href="https://wa.me/6584119706" target="_blank" rel="noopener" title="WhatsApp"
+      class="w-12 h-12 rounded-full bg-[#25D366] flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-300">
+      <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+      </svg>
+    </a>
+    <a href="#" title="Instagram"
+      class="w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-300"
+      style="background:linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%)">
+      <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+        <path
+          d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+      </svg>
+    </a>
+    <a href="#" title="Facebook"
+      class="w-12 h-12 rounded-full bg-[#1877F2] flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-300">
+      <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+        <path
+          d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+      </svg>
+    </a>
+  </div>
+
+  <!-- ====== ENQUIRY FLOAT (Desktop: vertical left side) ====== -->
+  <button onclick="openEnquiry()"
+    class="hidden md:flex fixed left-4 top-1/2 -translate-y-1/2 z-50 shimmer-btn text-dark font-heading font-semibold text-sm px-3 py-5 rounded-full shadow-lg hover:scale-105 transition-transform duration-300 items-center justify-center"
+    style="writing-mode:vertical-rl;text-orientation:mixed;letter-spacing:.15em;animation:pulseGold 2s infinite">
+    ENQUIRY NOW
+  </button>
+
+  <!-- ====== ENQUIRY FLOAT (Mobile: horizontal bottom center) ====== -->
+  <button onclick="openEnquiry()"
+    class="md:hidden fixed left-1/2 -translate-x-1/2 bottom-5 z-50 shimmer-btn text-dark font-heading font-semibold text-xs px-5 py-3 rounded-full shadow-lg hover:scale-105 transition-transform duration-300 flex items-center gap-2"
+    style="animation:pulseGold 2s infinite">
+    <svg class="w-4 h-4">
+      <use href="#i-chat" />
+    </svg>
+    ENQUIRY NOW
+  </button>
+
+
+  <!-- ====== ENQUIRY MODAL ====== -->
+  <div id="enquiryModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeEnquiry()"></div>
+    <div class="relative glass-gold rounded-2xl p-6 sm:p-8 max-w-lg w-full anim-up"
+      style="max-height:90vh;overflow-y:auto">
+      <button onclick="closeEnquiry()"
+        class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition">
+        <svg class="w-4 h-4 text-gray-400">
+          <use href="#i-x" />
+        </svg>
+      </button>
+      <div id="enquiryFormWrap">
+        <h3 class="font-heading text-xl sm:text-2xl font-semibold grad-text mb-1">Make an Enquiry</h3>
+        <p class="text-gray-400 text-sm mb-6">Fill in the form and Bonnie will get back to you shortly.</p>
+        <form onsubmit="submitEnquiry(event)" class="space-y-4">
+          <div>
+            <label class="text-[10px] text-gray-400 uppercase tracking-widest mb-1 block">Full Name</label>
+            <input type="text" required placeholder="John Doe"
+              class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 text-sm transition">
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="text-[10px] text-gray-400 uppercase tracking-widest mb-1 block">Phone</label>
+              <input type="tel" required placeholder="+65 XXXX XXXX"
+                class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 text-sm transition">
+            </div>
+            <div>
+              <label class="text-[10px] text-gray-400 uppercase tracking-widest mb-1 block">Email</label>
+              <input type="email" required placeholder="email@example.com"
+                class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 text-sm transition">
+            </div>
+          </div>
+          <div>
+            <label class="text-[10px] text-gray-400 uppercase tracking-widest mb-1 block">Interested In</label>
+            <select class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white text-sm transition">
+              <option value="">Select property type</option>
+              <option>Residential — Condo</option>
+              <option>Residential — HDB</option>
+              <option>Residential — Landed</option>
+              <option>Commercial</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[10px] text-gray-400 uppercase tracking-widest mb-1 block">Message</label>
+            <textarea rows="3" placeholder="Tell us about your requirements..."
+              class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 text-sm transition resize-none"></textarea>
+          </div>
+          <button type="submit"
+            class="w-full shimmer-btn text-dark font-heading font-semibold text-sm uppercase tracking-widest py-3 rounded-lg hover:opacity-90 transition">Send
+            Enquiry</button>
+        </form>
+      </div>
+      <div id="enquiryOk" class="hidden text-center py-8">
+        <svg class="w-16 h-16 text-gold mx-auto mb-4">
+          <use href="#i-circle-check" />
+        </svg>
+        <h4 class="font-heading text-xl font-semibold grad-text mb-2">Thank You!</h4>
+        <p class="text-gray-400 text-sm">Your enquiry has been received. Bonnie will contact you shortly.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ====== HEADER ====== -->
+  <header id="mainHeader"
+    class="fixed top-0 left-0 right-0 z-[90] transition-all duration-500 py-4 md:py-5 px-4 md:px-6">
+    <div class="max-w-[1400px] mx-auto flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 md:gap-3 group">
+        <div
+          class="w-8 h-8 md:w-9 md:h-9 rounded-lg bg-gold/10 border border-gold/30 flex items-center justify-center group-hover:bg-gold/20 transition">
+          <svg class="w-4 h-4 md:w-5 md:h-5 text-gold">
+            <use href="#i-building" />
+          </svg>
+        </div>
+        <span class="font-heading font-semibold text-base md:text-lg tracking-tight">Supersin<span
+            class="text-gold">Property</span></span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-8">
+        <a href="#hero"
+          class="text-xs uppercase tracking-[.2em] text-gray-400 hover:text-gold transition-colors">Home</a>
+        <a href="#about"
+          class="text-xs uppercase tracking-[.2em] text-gray-400 hover:text-gold transition-colors">About</a>
+        <a href="#services"
+          class="text-xs uppercase tracking-[.2em] text-gray-400 hover:text-gold transition-colors">Services</a>
+        <a href="#gallery"
+          class="text-xs uppercase tracking-[.2em] text-gray-400 hover:text-gold transition-colors">Gallery</a>
+        <a href="#testimonials"
+          class="text-xs uppercase tracking-[.2em] text-gray-400 hover:text-gold transition-colors">Reviews</a>
+        <a href="#pricing"
+          class="text-xs uppercase tracking-[.2em] text-gray-400 hover:text-gold transition-colors">Pricing</a>
+        <a href="#events"
+          class="text-xs uppercase tracking-[.2em] text-gray-400 hover:text-gold transition-colors">Events</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="tel:+6584119706"
+          class="hidden md:flex items-center gap-2 shimmer-btn text-dark font-heading font-semibold text-xs uppercase tracking-[.12em] px-4 py-2 rounded-full hover:opacity-90 transition">
+          <svg class="w-3.5 h-3.5">
+            <use href="#i-phone" />
+          </svg>
+          Contact Agent
+        </a>
+        <button onclick="toggleMenu()"
+          class="lg:hidden w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition">
+          <svg class="w-5 h-5 text-white">
+            <use href="#i-menu" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====== MOBILE MENU ====== -->
+  <div id="mobileMenu" class="fixed inset-0 z-[95] translate-x-full transition-transform duration-500 ease-out">
+    <div class="absolute inset-0 bg-dark/95 backdrop-blur-xl"></div>
+    <div class="relative h-full flex flex-col p-6 pt-20">
+      <button onclick="toggleMenu()"
+        class="absolute top-5 right-5 w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center hover:bg-white/10 transition">
+        <svg class="w-5 h-5 text-white">
+          <use href="#i-x" />
+        </svg>
+      </button>
+      <nav class="flex flex-col gap-1 mt-4">
+        <a href="#hero" onclick="toggleMenu()"
+          class="text-2xl font-heading font-medium py-3 text-white hover:text-gold transition-colors border-b border-white/5">Home</a>
+        <a href="#about" onclick="toggleMenu()"
+          class="text-2xl font-heading font-medium py-3 text-white hover:text-gold transition-colors border-b border-white/5">About</a>
+        <a href="#services" onclick="toggleMenu()"
+          class="text-2xl font-heading font-medium py-3 text-white hover:text-gold transition-colors border-b border-white/5">Services</a>
+        <a href="#gallery" onclick="toggleMenu()"
+          class="text-2xl font-heading font-medium py-3 text-white hover:text-gold transition-colors border-b border-white/5">Gallery</a>
+        <a href="#testimonials" onclick="toggleMenu()"
+          class="text-2xl font-heading font-medium py-3 text-white hover:text-gold transition-colors border-b border-white/5">Reviews</a>
+        <a href="#pricing" onclick="toggleMenu()"
+          class="text-2xl font-heading font-medium py-3 text-white hover:text-gold transition-colors border-b border-white/5">Pricing</a>
+        <a href="#events" onclick="toggleMenu()"
+          class="text-2xl font-heading font-medium py-3 text-white hover:text-gold transition-colors border-b border-white/5">Events</a>
+      </nav>
+      <div class="mt-auto space-y-3 pb-6">
+        <a href="tel:+6584119706" class="flex items-center gap-3 text-gold">
+          <svg class="w-5 h-5">
+            <use href="#i-phone" />
+          </svg>
+          <span class="font-heading font-medium">+65 8411 9706</span>
+        </a>
+        <a href="mailto:tianjunbonnie@gmail.com" class="flex items-center gap-3 text-gray-400">
+          <svg class="w-5 h-5">
+            <use href="#i-mail" />
+          </svg>
+          <span class="text-sm">tianjunbonnie@gmail.com</span>
+        </a>
+        <div class="flex gap-3 pt-3">
+          <a href="https://wa.me/6584119706"
+            class="w-10 h-10 rounded-full bg-[#25D366] flex items-center justify-center hover:scale-110 transition-transform">
+            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+          </a>
+          <a href="#"
+            class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform"
+            style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)">
+            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+            </svg>
+          </a>
+          <a href="#"
+            class="w-10 h-10 rounded-full bg-[#1877F2] flex items-center justify-center hover:scale-110 transition-transform">
+            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ====== HERO ====== -->
+  <section id="hero" class="relative min-h-screen flex items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1920&h=1080&fit=crop"
+        alt="Singapore Luxury Real Estate" class="w-full h-full object-cover">
+      <div class="hero-overlay absolute inset-0"></div>
+    </div>
+    <div
+      class="absolute top-1/4 right-1/4 w-[400px] h-[400px] md:w-[500px] md:h-[500px] bg-gold/5 rounded-full blur-[120px] pointer-events-none">
+    </div>
+
+    <div class="relative max-w-[1400px] mx-auto px-4 sm:px-6 pt-24 sm:pt-28 md:pt-32 pb-20 md:pb-24 w-full">
+      <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <div>
+          <div class="anim-up">
+            <span
+              class="inline-flex items-center gap-2 text-gold text-[10px] sm:text-xs uppercase tracking-[.18em] sm:tracking-[.25em] font-medium mb-4 sm:mb-6">
+              <span class="w-6 sm:w-8 h-px bg-gold"></span>Singapore's Premier Agent
+            </span>
+          </div>
+          <h1
+            class="font-heading text-[28px] sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[.95] tracking-tight mb-5 sm:mb-6 anim-up d1">
+            Find Your<br><span class="grad-text">Dream Home</span><br>in Singapore
+          </h1>
+          <p
+            class="text-gray-400 text-sm sm:text-base md:text-lg font-light leading-relaxed max-w-lg mb-6 sm:mb-8 anim-up d2">
+            With a 5.0-star rating and deep market expertise, Bonnie Tian Jun delivers exceptional real estate
+            consulting — from luxury condos to commercial investments.
+          </p>
+          <div class="flex flex-wrap gap-3 sm:gap-4 anim-up d3">
+            <a href="#properties"
+              class="shimmer-btn text-dark font-heading font-semibold text-xs sm:text-sm uppercase tracking-[.12em] px-5 sm:px-8 py-3 sm:py-3.5 rounded-full inline-flex items-center gap-2 hover:opacity-90 transition">
+              Browse Properties <svg class="w-4 h-4">
+                <use href="#i-arrow-r" />
+              </svg>
+            </a>
+            <a href="https://wa.me/6584119706" target="_blank"
+              class="border border-gold/30 text-gold font-heading font-medium text-xs sm:text-sm uppercase tracking-[.12em] px-5 sm:px-8 py-3 sm:py-3.5 rounded-full inline-flex items-center gap-2 hover:bg-gold/10 transition">
+              <svg class="w-4 h-4">
+                <use href="#i-chat" />
+              </svg> WhatsApp Us
+            </a>
+          </div>
+          <div class="grid grid-cols-3 gap-4 sm:gap-6 mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-white/10 anim-up d4">
+            <div><span class="font-heading text-xl sm:text-2xl md:text-3xl font-bold grad-text">5.0</span>
+              <p class="text-gray-500 text-[10px] sm:text-xs mt-1 uppercase tracking-wider">Star Rating</p>
+            </div>
+            <div><span class="font-heading text-xl sm:text-2xl md:text-3xl font-bold grad-text">24/7</span>
+              <p class="text-gray-500 text-[10px] sm:text-xs mt-1 uppercase tracking-wider">Availability</p>
+            </div>
+            <div><span class="font-heading text-xl sm:text-2xl md:text-3xl font-bold grad-text">100%</span>
+              <p class="text-gray-500 text-[10px] sm:text-xs mt-1 uppercase tracking-wider">Dedication</p>
+            </div>
+          </div>
+        </div>
+        <div class="hidden lg:flex justify-center anim-up d3">
+          <div class="relative" style="animation:float 6s ease-in-out infinite">
+            <div
+              class="w-[360px] xl:w-[400px] h-[460px] xl:h-[500px] rounded-3xl overflow-hidden border border-gold/20 shadow-2xl shadow-gold/5">
+              <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=1000&fit=crop"
+                alt="Luxury Property Interior" class="w-full h-full object-cover">
+            </div>
+            <div class="absolute -bottom-4 -left-4 glass-gold rounded-xl p-4 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center">
+                <svg class="w-5 h-5 text-gold">
+                  <use href="#i-star" />
+                </svg>
+              </div>
+              <div>
+                <p class="font-heading font-semibold text-sm">Top Rated</p>
+                <p class="text-gold text-xs">5.0 ★★★★★</p>
+              </div>
+            </div>
+            <div class="absolute -top-3 -right-3 w-full h-full border border-gold/10 rounded-3xl pointer-events-none">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 anim-up d5">
+      <span class="text-gray-500 text-[10px] uppercase tracking-[.3em]">Scroll</span>
+      <div class="w-5 h-8 rounded-full border border-white/20 flex justify-center pt-1.5">
+        <div class="w-1 h-2 bg-gold rounded-full" style="animation:bounce 1.5s infinite"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====== PROPERTY FILTER ====== -->
+  <section id="properties" class="relative -mt-8 sm:-mt-12 z-10 px-4 sm:px-6">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="glass-gold rounded-xl sm:rounded-2xl p-4 sm:p-6 md:p-8 sr">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div>
+            <label class="text-[10px] text-gray-400 uppercase tracking-[.15em] mb-1.5 block">Location</label>
+            <select
+              class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 sm:px-4 sm:py-3 text-white text-sm">
+              <option value="">All Locations</option>
+              <option>Central Area</option>
+              <option>Orchard / Holland</option>
+              <option>Bishan / Thomson</option>
+              <option>East Coast</option>
+              <option>Woodlands / North</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[10px] text-gray-400 uppercase tracking-[.15em] mb-1.5 block">Property Type</label>
+            <select
+              class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 sm:px-4 sm:py-3 text-white text-sm">
+              <option value="">All Types</option>
+              <option>Residential — Condo</option>
+              <option>Residential — HDB</option>
+              <option>Residential — Landed</option>
+              <option>Commercial</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[10px] text-gray-400 uppercase tracking-[.15em] mb-1.5 block">Price Range</label>
+            <select
+              class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 sm:px-4 sm:py-3 text-white text-sm">
+              <option value="">Any Budget</option>
+              <option>Under $500K</option>
+              <option>$500K – $1M</option>
+              <option>$1M – $2M</option>
+              <option>$2M – $5M</option>
+              <option>$5M+</option>
+            </select>
+          </div>
+          <button
+            class="shimmer-btn text-dark font-heading font-semibold text-xs sm:text-sm uppercase tracking-[.12em] px-6 py-2.5 sm:py-3 rounded-lg flex items-center justify-center gap-2 hover:opacity-90 transition">
+            <svg class="w-4 h-4">
+              <use href="#i-search" />
+            </svg> Search Properties
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====== ABOUT ====== -->
+  <section id="about" class="py-16 sm:py-20 md:py-32 px-4 sm:px-6">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="grid lg:grid-cols-2 gap-10 md:gap-16 items-center">
+        <div class="sr relative max-w-xs sm:max-w-sm mx-auto lg:mx-0 lg:max-w-none">
+          <div class="relative">
+            <div
+              class="aspect-[3/4] rounded-2xl sm:rounded-3xl overflow-hidden border border-gold/15 shadow-2xl shadow-gold/5">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&h=800&fit=crop"
+                alt="Bonnie Tian Jun — Real Estate Consultant" class="w-full h-full object-cover">
+            </div>
+            <div
+              class="absolute -bottom-3 -right-2 sm:-right-6 glass-gold rounded-xl sm:rounded-2xl p-3 sm:p-5 max-w-[180px] sm:max-w-[220px]">
+              <div class="flex items-center gap-1 mb-1">
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg>
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg>
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg>
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg>
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg>
+              </div>
+              <p class="font-heading font-semibold text-sm">5.0 Rating</p>
+              <p class="text-gray-400 text-xs">Verified Google reviews</p>
+            </div>
+            <div
+              class="absolute -top-2 -left-2 w-full h-full border border-gold/10 rounded-2xl sm:rounded-3xl pointer-events-none">
+            </div>
+          </div>
+        </div>
+        <div class="sr">
+          <span
+            class="inline-flex items-center gap-2 text-gold text-[10px] sm:text-xs uppercase tracking-[.18em] sm:tracking-[.25em] font-medium mb-3 sm:mb-4">
+            <span class="w-6 sm:w-8 h-px bg-gold"></span>About Your Agent
+          </span>
+          <h2 class="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-4 sm:mb-6">
+            Bonnie <span class="grad-text">Tian Jun</span>
+          </h2>
+          <p class="text-gray-400 text-sm sm:text-base font-light leading-relaxed mb-4 sm:mb-6">
+            As a dedicated Real Estate Consultant based in Singapore, Bonnie Tian Jun brings unmatched expertise and
+            personalized service to every transaction. With a perfect 5.0-star Google rating, she has earned the trust
+            of clients navigating one of the world's most dynamic property markets.
+          </p>
+          <p class="text-gray-400 text-sm sm:text-base font-light leading-relaxed mb-6 sm:mb-8">
+            Whether you're buying your first home, investing in commercial property, or seeking a comprehensive market
+            analysis, Bonnie provides strategic guidance every step of the way. LGBTQ+ friendly, inclusive service
+            ensures every client feels respected and valued.
+          </p>
+          <div class="space-y-3 sm:space-y-4 mb-6 sm:mb-8">
+            <a href="tel:+6584119706" class="flex items-center gap-3 sm:gap-4 group">
+              <div
+                class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center group-hover:bg-gold/20 transition flex-shrink-0">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5 text-gold">
+                  <use href="#i-phone" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-[10px] text-gray-500 uppercase tracking-wider">Phone</p>
+                <p class="text-white font-medium text-sm sm:text-base group-hover:text-gold transition-colors">+65 8411
+                  9706</p>
+              </div>
+            </a>
+            <a href="mailto:tianjunbonnie@gmail.com" class="flex items-center gap-3 sm:gap-4 group">
+              <div
+                class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center group-hover:bg-gold/20 transition flex-shrink-0">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5 text-gold">
+                  <use href="#i-mail" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-[10px] text-gray-500 uppercase tracking-wider">Email</p>
+                <p class="text-white font-medium text-sm sm:text-base group-hover:text-gold transition-colors">
+                  tianjunbonnie@gmail.com</p>
+              </div>
+            </a>
+            <div class="flex items-center gap-3 sm:gap-4">
+              <div
+                class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5 text-gold">
+                  <use href="#i-map" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-[10px] text-gray-500 uppercase tracking-wider">Office</p>
+                <p class="text-white font-medium text-sm sm:text-base">3 Bishan Pl, #05-01 CPF Central Building</p>
+              </div>
+            </div>
+          </div>
+          <a href="https://wa.me/6584119706" target="_blank"
+            class="shimmer-btn text-dark font-heading font-semibold text-xs sm:text-sm uppercase tracking-[.12em] px-6 sm:px-8 py-3 sm:py-3.5 rounded-full inline-flex items-center gap-2 hover:opacity-90 transition">
+            <svg class="w-4 h-4">
+              <use href="#i-chat" />
+            </svg> Chat with Bonnie
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====== SERVICES ====== -->
+  <section id="services" class="py-16 sm:py-20 md:py-32 px-4 sm:px-6 relative">
+    <div
+      class="absolute top-0 left-1/2 w-[400px] h-[400px] md:w-[600px] md:h-[600px] bg-gold/3 rounded-full blur-[150px] -translate-x-1/2 pointer-events-none">
+    </div>
+    <div class="max-w-[1400px] mx-auto relative">
+      <div class="text-center mb-10 sm:mb-16 sr">
+        <span
+          class="inline-flex items-center gap-2 text-gold text-[10px] sm:text-xs uppercase tracking-[.18em] sm:tracking-[.25em] font-medium mb-3 sm:mb-4">
+          <span class="w-6 sm:w-8 h-px bg-gold"></span>What We Offer<span class="w-6 sm:w-8 h-px bg-gold"></span>
+        </span>
+        <h2 class="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight">Our <span
+            class="grad-text">Services</span></h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div class="glass rounded-xl sm:rounded-2xl p-5 sm:p-6 card-h group sr">
+          <div
+            class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center mb-4 sm:mb-5 group-hover:bg-gold/20 transition">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gold">
+              <use href="#i-clipboard" />
+            </svg>
+          </div>
+          <h3 class="font-heading font-semibold text-base sm:text-lg mb-2 sm:mb-3">Appraisals</h3>
+          <p class="text-gray-400 text-xs sm:text-sm font-light leading-relaxed">Accurate property valuations backed by
+            comprehensive market data and expert analysis for confident decision-making.</p>
+        </div>
+        <div class="glass rounded-xl sm:rounded-2xl p-5 sm:p-6 card-h group sr">
+          <div
+            class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center mb-4 sm:mb-5 group-hover:bg-gold/20 transition">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gold">
+              <use href="#i-user-check" />
+            </svg>
+          </div>
+          <h3 class="font-heading font-semibold text-base sm:text-lg mb-2 sm:mb-3">Buying Agent</h3>
+          <p class="text-gray-400 text-xs sm:text-sm font-light leading-relaxed">Dedicated representation for property
+            buyers, securing the best deals with expert negotiation and market insight.</p>
+        </div>
+        <div class="glass rounded-xl sm:rounded-2xl p-5 sm:p-6 card-h group sr">
+          <div
+            class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center mb-4 sm:mb-5 group-hover:bg-gold/20 transition">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gold">
+              <use href="#i-office" />
+            </svg>
+          </div>
+          <h3 class="font-heading font-semibold text-base sm:text-lg mb-2 sm:mb-3">Commercial Property</h3>
+          <p class="text-gray-400 text-xs sm:text-sm font-light leading-relaxed">Specialized buying and sales services
+            for commercial properties, from office spaces to retail and mixed-use developments.</p>
+        </div>
+        <div class="glass rounded-xl sm:rounded-2xl p-5 sm:p-6 card-h group sr">
+          <div
+            class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center mb-4 sm:mb-5 group-hover:bg-gold/20 transition">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gold">
+              <use href="#i-chart" />
+            </svg>
+          </div>
+          <h3 class="font-heading font-semibold text-base sm:text-lg mb-2 sm:mb-3">Market Analysis</h3>
+          <p class="text-gray-400 text-xs sm:text-sm font-light leading-relaxed">Comparative Property Market Analysis
+            (CPMA) providing data-driven insights for smart investment strategies.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====== GALLERY ====== -->
+  <section id="gallery" class="py-16 sm:py-20 md:py-32 px-4 sm:px-6 relative overflow-hidden">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="text-center mb-10 sm:mb-16 sr">
+        <span
+          class="inline-flex items-center gap-2 text-gold text-[10px] sm:text-xs uppercase tracking-[.18em] sm:tracking-[.25em] font-medium mb-3 sm:mb-4">
+          <span class="w-6 sm:w-8 h-px bg-gold"></span>Portfolio<span class="w-6 sm:w-8 h-px bg-gold"></span>
+        </span>
+        <h2 class="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight">Featured <span
+            class="grad-text">Gallery</span></h2>
+      </div>
+      <div
+        class="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4 auto-rows-[120px] sm:auto-rows-[160px] md:auto-rows-[200px] lg:auto-rows-[240px] sr">
+        <div class="rounded-xl sm:rounded-2xl overflow-hidden group cursor-pointer row-span-2">
+          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&h=900&fit=crop"
+            alt="Luxury Swimming Pool"
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+        </div>
+        <div class="rounded-xl sm:rounded-2xl overflow-hidden group cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&h=400&fit=crop"
+            alt="Modern Living Room"
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+        </div>
+        <div class="rounded-xl sm:rounded-2xl overflow-hidden group cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=600&h=400&fit=crop"
+            alt="Luxury Bedroom"
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+        </div>
+        <div class="rounded-xl sm:rounded-2xl overflow-hidden group cursor-pointer row-span-2">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&h=900&fit=crop"
+            alt="Property Exterior"
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+        </div>
+        <div class="rounded-xl sm:rounded-2xl overflow-hidden group cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&h=400&fit=crop"
+            alt="Modern Architecture"
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+        </div>
+        <div class="rounded-xl sm:rounded-2xl overflow-hidden group cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600&h=400&fit=crop"
+            alt="Elegant Interior"
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+        </div>
+        <div class="col-span-2 rounded-xl sm:rounded-2xl overflow-hidden group cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200&h=400&fit=crop"
+            alt="Singapore Skyline Real Estate"
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+        </div>
+        <div class="col-span-2 rounded-xl sm:rounded-2xl overflow-hidden group cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1200&h=400&fit=crop"
+            alt="Luxury Dining Area"
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====== TESTIMONIALS ====== -->
+  <section id="testimonials" class="py-16 sm:py-20 md:py-32 px-4 sm:px-6 relative">
+    <div
+      class="absolute bottom-0 right-0 w-[300px] h-[300px] md:w-[500px] md:h-[500px] bg-gold/3 rounded-full blur-[120px] pointer-events-none">
+    </div>
+    <div class="max-w-[1400px] mx-auto relative">
+      <div class="text-center mb-10 sm:mb-16 sr">
+        <span
+          class="inline-flex items-center gap-2 text-gold text-[10px] sm:text-xs uppercase tracking-[.18em] sm:tracking-[.25em] font-medium mb-3 sm:mb-4">
+          <span class="w-6 sm:w-8 h-px bg-gold"></span>Client Love<span class="w-6 sm:w-8 h-px bg-gold"></span>
+        </span>
+        <h2 class="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight">What Clients
+          <span class="grad-text">Say</span></h2>
+      </div>
+      <div class="relative overflow-hidden sr">
+        <div id="tTrack" class="flex transition-transform duration-500 ease-out">
+          <!-- Review 1 -->
+          <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-2 sm:px-3">
+            <div class="glass-gold rounded-xl sm:rounded-2xl p-5 sm:p-8 h-full flex flex-col">
+              <div class="flex items-center gap-1 mb-3 sm:mb-4"><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg></div>
+              <p class="text-gray-300 text-xs sm:text-sm font-light leading-relaxed flex-1 mb-4 sm:mb-6">"Bonnie made
+                our first home purchase absolutely seamless. Her knowledge of the Singapore market is incredible and she
+                was always available to answer our questions!"</p>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gold/20 flex items-center justify-center"><span
+                    class="font-heading font-semibold text-gold text-xs sm:text-sm">DL</span></div>
+                <div>
+                  <p class="font-heading font-medium text-sm">David & Lisa</p>
+                  <p class="text-gray-500 text-xs">Residential Buyer</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Review 2 -->
+          <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-2 sm:px-3">
+            <div class="glass-gold rounded-xl sm:rounded-2xl p-5 sm:p-8 h-full flex flex-col">
+              <div class="flex items-center gap-1 mb-3 sm:mb-4"><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg></div>
+              <p class="text-gray-300 text-xs sm:text-sm font-light leading-relaxed flex-1 mb-4 sm:mb-6">"As a
+                commercial investor, I needed an agent who understood market intricacies. Bonnie's CPMA report was
+                incredibly detailed and helped me secure a prime office space."</p>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gold/20 flex items-center justify-center"><span
+                    class="font-heading font-semibold text-gold text-xs sm:text-sm">MK</span></div>
+                <div>
+                  <p class="font-heading font-medium text-sm">Michael K.</p>
+                  <p class="text-gray-500 text-xs">Commercial Investor</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Review 3 -->
+          <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-2 sm:px-3">
+            <div class="glass-gold rounded-xl sm:rounded-2xl p-5 sm:p-8 h-full flex flex-col">
+              <div class="flex items-center gap-1 mb-3 sm:mb-4"><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg></div>
+              <p class="text-gray-300 text-xs sm:text-sm font-light leading-relaxed flex-1 mb-4 sm:mb-6">"I was
+                relocating to Singapore and was completely lost. Bonnie guided me through every step, from understanding
+                neighborhoods to legal paperwork. She goes above and beyond!"</p>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gold/20 flex items-center justify-center"><span
+                    class="font-heading font-semibold text-gold text-xs sm:text-sm">SC</span></div>
+                <div>
+                  <p class="font-heading font-medium text-sm">Sarah C.</p>
+                  <p class="text-gray-500 text-xs">Expat Relocation</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Review 4 -->
+          <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-2 sm:px-3">
+            <div class="glass-gold rounded-xl sm:rounded-2xl p-5 sm:p-8 h-full flex flex-col">
+              <div class="flex items-center gap-1 mb-3 sm:mb-4"><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg></div>
+              <p class="text-gray-300 text-xs sm:text-sm font-light leading-relaxed flex-1 mb-4 sm:mb-6">"Bonnie sold my
+                condo in just 3 weeks at above asking price! Her staging advice and marketing strategy were spot-on. I
+                wouldn't hesitate to recommend her."</p>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gold/20 flex items-center justify-center"><span
+                    class="font-heading font-semibold text-gold text-xs sm:text-sm">JT</span></div>
+                <div>
+                  <p class="font-heading font-medium text-sm">Jason T.</p>
+                  <p class="text-gray-500 text-xs">Property Seller</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Review 5 -->
+          <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-2 sm:px-3">
+            <div class="glass-gold rounded-xl sm:rounded-2xl p-5 sm:p-8 h-full flex flex-col">
+              <div class="flex items-center gap-1 mb-3 sm:mb-4"><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold">
+                  <use href="#i-star" />
+                </svg></div>
+              <p class="text-gray-300 text-xs sm:text-sm font-light leading-relaxed flex-1 mb-4 sm:mb-6">"As a LGBTQ+
+                couple, finding an agent who is genuinely inclusive meant the world to us. Bonnie made the entire
+                process comfortable and stress-free. She's the best in Singapore!"</p>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gold/20 flex items-center justify-center"><span
+                    class="font-heading font-semibold text-gold text-xs sm:text-sm">RL</span></div>
+                <div>
+                  <p class="font-heading font-medium text-sm">Rachel & Lin</p>
+                  <p class="text-gray-500 text-xs">Residential Buyers</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center justify-center gap-4 mt-6 sm:mt-10">
+          <button onclick="slideT(-1)"
+            class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-gold/30 flex items-center justify-center hover:bg-gold/10 transition">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-gold">
+              <use href="#i-chevron-l" />
+            </svg>
+          </button>
+          <div id="dots" class="flex gap-2"></div>
+          <button onclick="slideT(1)"
+            class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-gold/30 flex items-center justify-center hover:bg-gold/10 transition">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-gold">
+              <use href="#i-chevron-r" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====== PRICING ====== -->
+  <section id="pricing" class="py-16 sm:py-20 md:py-32 px-4 sm:px-6 relative">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="text-center mb-10 sm:mb-16 sr">
+        <span
+          class="inline-flex items-center gap-2 text-gold text-[10px] sm:text-xs uppercase tracking-[.18em] sm:tracking-[.25em] font-medium mb-3 sm:mb-4"><span
+            class="w-6 sm:w-8 h-px bg-gold"></span>Transparent Pricing<span
+            class="w-6 sm:w-8 h-px bg-gold"></span></span>
+        <h2 class="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight">Pricing & <span
+            class="grad-text">Fees</span></h2>
+        <p class="text-gray-400 mt-3 sm:mt-4 max-w-lg mx-auto text-xs sm:text-sm font-light">Clear, upfront fee
+          structures with no hidden costs.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-4 sm:gap-6 max-w-5xl mx-auto">
+        <!-- Free -->
+        <div class="glass rounded-xl sm:rounded-2xl p-5 sm:p-8 card-h sr flex flex-col">
+          <span class="text-[10px] sm:text-xs uppercase tracking-[.15em] text-gray-500 mb-2">Consultation</span>
+          <div class="flex items-baseline gap-1 mb-3 sm:mb-4"><span
+              class="font-heading text-3xl sm:text-4xl font-bold grad-text">Free</span></div>
+          <p class="text-gray-400 text-xs sm:text-sm font-light mb-4 sm:mb-6">Initial consultation to understand your
+            needs.</p>
+          <ul class="space-y-2 sm:space-y-3 mb-6 sm:mb-8 flex-1">
+            <li class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm text-gray-300"><svg
+                class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold flex-shrink-0">
+                <use href="#i-check" />
+              </svg>30-min phone/video call</li>
+            <li class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm text-gray-300"><svg
+                class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold flex-shrink-0">
+                <use href="#i-check" />
+              </svg>Basic market overview</li>
+            <li class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm text-gray-300"><svg
+                class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold flex-shrink-0">
+                <use href="#i-check" />
+              </svg>Budget planning advice</li>
+          </ul>
+          <a href="https://wa.me/6584119706"
+            class="w-full border border-gold/30 text-gold font-heading font-medium text-xs sm:text-sm uppercase tracking-[.12em] px-5 py-2.5 sm:py-3 rounded-lg text-center hover:bg-gold/10 transition block">Book
+            Now</a>
+        </div>
+        <!-- Full Service -->
+        <div class="glass-gold rounded-xl sm:rounded-2xl p-5 sm:p-8 card-h sr flex flex-col relative overflow-hidden">
+          <div
+            class="absolute top-0 right-0 bg-gold text-dark text-[9px] sm:text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-bl-lg">
+            Popular</div>
+          <span class="text-[10px] sm:text-xs uppercase tracking-[.15em] text-gold mb-2">Full Service</span>
+          <div class="flex items-baseline gap-1 mb-3 sm:mb-4"><span
+              class="font-heading text-3xl sm:text-4xl font-bold grad-text">2%</span><span
+              class="text-gray-400 text-xs sm:text-sm">of sale price</span></div>
+          <p class="text-gray-400 text-xs sm:text-sm font-light mb-4 sm:mb-6">Complete end-to-end property buying or
+            selling.</p>
+          <ul class="space-y-2 sm:space-y-3 mb-6 sm:mb-8 flex-1">
+            <li class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm text-gray-300"><svg
+                class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold flex-shrink-0">
+                <use href="#i-check" />
+              </svg>Dedicated agent support</li>
+            <li class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm text-gray-300"><svg
+                class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold flex-shrink-0">
+                <use href="#i-check" />
+              </svg>Property viewings & shortlisting</li>
+            <li class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm text-gray-300"><svg
+                class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold flex-shrink-0">
+                <use href="#i-check" />
+              </svg>Negotiation & paperwork</li>
+            <li class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm text-gray-300"><svg
+                class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold flex-shrink-0">
+                <use href="#i-check" />
+              </svg>CPMA report included</li>
+            <li class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm text-gray-300"><svg
+                class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold flex-shrink-0">
+                <use href="#i-check" />
+              </svg>Post-sale support</li>
+          </ul>
+          <a href="https://wa.me/6584119706"
+            class="w-full shimmer-btn text-dark font-heading font-semibold text-xs sm:text-sm uppercase tracking-[.12em] px-5 py-2.5 sm:py-3 rounded-lg text-center hover:opacity-90 transition block">Get
+            Started</a>
+        </div>
+        <!-- Commercial -->
+        <div class="glass rounded-xl sm:rounded-2xl p-5 sm:p-8 card-h sr flex flex-col">
+          <span class="text-[10px] sm:text-xs uppercase tracking-[.15em] text-gray-500 mb-2">Commercial</span>
+          <div class="flex items-baseline gap-1 mb-3 sm:mb-4"><span
+              class="font-heading text-3xl sm:text-4xl font-bold grad-text">Custom</span></div>
+          <p class="text-gray-400 text-xs sm:text-sm font-light mb-4 sm:mb-6">Tailored fee for commercial transactions.
+          </p>
+          <ul class="space-y-2 sm:space-y-3 mb-6 sm:mb-8 flex-1">
+            <li class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm text-gray-300"><svg
+                class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold flex-shrink-0">
+                <use href="#i-check" />
+              </svg>Commercial market analysis</li>
+            <li class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm text-gray-300"><svg
+                class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold flex-shrink-0">
+                <use href="#i-check" />
+              </svg>Investment strategy advisory</li>
+            <li class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm text-gray-300"><svg
+                class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold flex-shrink-0">
+                <use href="#i-check" />
+              </svg>Tenant/landlord negotiations</li>
+            <li class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm text-gray-300"><svg
+                class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold flex-shrink-0">
+                <use href="#i-check" />
+              </svg>Legal & compliance support</li>
+          </ul>
+          <a href="https://wa.me/6584119706"
+            class="w-full border border-gold/30 text-gold font-heading font-medium text-xs sm:text-sm uppercase tracking-[.12em] px-5 py-2.5 sm:py-3 rounded-lg text-center hover:bg-gold/10 transition block">Enquire</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====== EVENTS ====== -->
+  <section id="events" class="py-16 sm:py-20 md:py-32 px-4 sm:px-6 relative">
+    <div
+      class="absolute top-1/2 left-0 w-[300px] h-[300px] md:w-[400px] md:h-[400px] bg-gold/3 rounded-full blur-[120px] pointer-events-none">
+    </div>
+    <div class="max-w-[1400px] mx-auto relative">
+      <div class="text-center mb-10 sm:mb-16 sr">
+        <span
+          class="inline-flex items-center gap-2 text-gold text-[10px] sm:text-xs uppercase tracking-[.18em] sm:tracking-[.25em] font-medium mb-3 sm:mb-4"><span
+            class="w-6 sm:w-8 h-px bg-gold"></span>Save the Date<span class="w-6 sm:w-8 h-px bg-gold"></span></span>
+        <h2 class="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight">Open Houses &
+          <span class="grad-text">Events</span></h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 sr">
+        <div class="glass rounded-xl sm:rounded-2xl overflow-hidden card-h group">
+          <div class="aspect-[16/10] overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&h=500&fit=crop"
+              alt="Condo Open House"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+            <div class="absolute top-3 left-3 glass-gold rounded-lg px-3 py-1.5 text-center">
+              <p class="font-heading font-bold text-base sm:text-lg grad-text leading-none">15</p>
+              <p class="text-gold text-[9px] sm:text-[10px] uppercase tracking-wider">Jul</p>
+            </div>
+          </div>
+          <div class="p-4 sm:p-6">
+            <h3 class="font-heading font-semibold text-sm sm:text-lg mb-2">Luxury Condo Open House</h3>
+            <div class="flex items-center gap-2 text-gray-400 text-xs sm:text-sm mb-2"><svg
+                class="w-3.5 h-3.5 text-gold flex-shrink-0">
+                <use href="#i-map" />
+              </svg><span class="truncate">3 Bishan Pl, #05-01 CPF Central Bldg</span></div>
+            <div class="flex items-center gap-2 text-gray-400 text-xs sm:text-sm mb-4 sm:mb-5"><svg
+                class="w-3.5 h-3.5 text-gold flex-shrink-0">
+                <use href="#i-clock" />
+              </svg><span>10:00 AM – 2:00 PM</span></div>
+            <button onclick="openRSVP('Luxury Condo Open House – July 15')"
+              class="w-full shimmer-btn text-dark font-heading font-semibold text-[10px] sm:text-xs uppercase tracking-[.12em] py-2 sm:py-2.5 rounded-lg hover:opacity-90 transition">RSVP
+              Now</button>
+          </div>
+        </div>
+        <div class="glass rounded-xl sm:rounded-2xl overflow-hidden card-h group">
+          <div class="aspect-[16/10] overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=500&fit=crop"
+              alt="Landed Property"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+            <div class="absolute top-3 left-3 glass-gold rounded-lg px-3 py-1.5 text-center">
+              <p class="font-heading font-bold text-base sm:text-lg grad-text leading-none">22</p>
+              <p class="text-gold text-[9px] sm:text-[10px] uppercase tracking-wider">Jul</p>
+            </div>
+          </div>
+          <div class="p-4 sm:p-6">
+            <h3 class="font-heading font-semibold text-sm sm:text-lg mb-2">Landed Property Viewing</h3>
+            <div class="flex items-center gap-2 text-gray-400 text-xs sm:text-sm mb-2"><svg
+                class="w-3.5 h-3.5 text-gold flex-shrink-0">
+                <use href="#i-map" />
+              </svg><span>Holland Road, District 10</span></div>
+            <div class="flex items-center gap-2 text-gray-400 text-xs sm:text-sm mb-4 sm:mb-5"><svg
+                class="w-3.5 h-3.5 text-gold flex-shrink-0">
+                <use href="#i-clock" />
+              </svg><span>2:00 PM – 5:00 PM</span></div>
+            <button onclick="openRSVP('Landed Property Viewing – July 22')"
+              class="w-full shimmer-btn text-dark font-heading font-semibold text-[10px] sm:text-xs uppercase tracking-[.12em] py-2 sm:py-2.5 rounded-lg hover:opacity-90 transition">RSVP
+              Now</button>
+          </div>
+        </div>
+        <div class="glass rounded-xl sm:rounded-2xl overflow-hidden card-h group sm:col-span-2 lg:col-span-1">
+          <div class="aspect-[16/10] overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&h=500&fit=crop"
+              alt="Investment Seminar"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+            <div class="absolute top-3 left-3 glass-gold rounded-lg px-3 py-1.5 text-center">
+              <p class="font-heading font-bold text-base sm:text-lg grad-text leading-none">05</p>
+              <p class="text-gold text-[9px] sm:text-[10px] uppercase tracking-wider">Aug</p>
+            </div>
+          </div>
+          <div class="p-4 sm:p-6">
+            <h3 class="font-heading font-semibold text-sm sm:text-lg mb-2">Investment Seminar: SG Market</h3>
+            <div class="flex items-center gap-2 text-gray-400 text-xs sm:text-sm mb-2"><svg
+                class="w-3.5 h-3.5 text-gold flex-shrink-0">
+                <use href="#i-map" />
+              </svg><span class="truncate">3 Bishan Pl, #05-01 CPF Central Bldg</span></div>
+            <div class="flex items-center gap-2 text-gray-400 text-xs sm:text-sm mb-4 sm:mb-5"><svg
+                class="w-3.5 h-3.5 text-gold flex-shrink-0">
+                <use href="#i-clock" />
+              </svg><span>7:00 PM – 9:00 PM</span></div>
+            <button onclick="openRSVP('Investment Seminar – August 5')"
+              class="w-full shimmer-btn text-dark font-heading font-semibold text-[10px] sm:text-xs uppercase tracking-[.12em] py-2 sm:py-2.5 rounded-lg hover:opacity-90 transition">RSVP
+              Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP Modal -->
+  <div id="rsvpModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeRSVP()"></div>
+    <div class="relative glass-gold rounded-2xl p-6 sm:p-8 max-w-md w-full anim-up"
+      style="max-height:90vh;overflow-y:auto">
+      <button onclick="closeRSVP()"
+        class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition">
+        <svg class="w-4 h-4 text-gray-400">
+          <use href="#i-x" />
+        </svg>
+      </button>
+      <div id="rsvpFormWrap">
+        <h3 class="font-heading text-lg sm:text-xl font-semibold grad-text mb-1">RSVP</h3>
+        <p id="rsvpName" class="text-gold text-sm mb-5"></p>
+        <form onsubmit="submitRSVP(event)" class="space-y-4">
+          <input type="text" required placeholder="Your Name"
+            class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 text-sm transition">
+          <input type="tel" required placeholder="Phone Number"
+            class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 text-sm transition">
+          <input type="email" required placeholder="Email Address"
+            class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 text-sm transition">
+          <button type="submit"
+            class="w-full shimmer-btn text-dark font-heading font-semibold text-sm uppercase tracking-widest py-3 rounded-lg hover:opacity-90 transition">Confirm
+            RSVP</button>
+        </form>
+      </div>
+      <div id="rsvpOk" class="hidden text-center py-6">
+        <svg class="w-14 h-14 text-gold mx-auto mb-3">
+          <use href="#i-circle-check" />
+        </svg>
+        <h4 class="font-heading text-lg font-semibold grad-text mb-1">You're In!</h4>
+        <p class="text-gray-400 text-sm">We'll send you the details shortly.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="border-t border-white/5 bg-darkAlt">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-12 sm:py-16 md:py-20">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-12 mb-12 sm:mb-16">
+        <!-- Brand -->
+        <div class="col-span-2 lg:col-span-1">
+          <div class="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-5">
+            <div
+              class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-gold/10 border border-gold/30 flex items-center justify-center">
+              <svg class="w-4 h-4 sm:w-5 sm:h-5 text-gold">
+                <use href="#i-building" />
+              </svg>
+            </div>
+            <span class="font-heading font-semibold text-base sm:text-lg tracking-tight">Supersin<span
+                class="text-gold">Property</span></span>
+          </div>
+          <p class="text-gray-400 text-xs sm:text-sm font-light leading-relaxed mb-4 sm:mb-5">Singapore's premier real
+            estate consultant. 5.0-star rated, LGBTQ+ friendly, available 24/7.</p>
+          <div class="flex gap-2 sm:gap-3">
+            <a href="https://wa.me/6584119706"
+              class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#25D366] flex items-center justify-center hover:scale-110 transition-transform">
+              <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+              </svg>
+            </a>
+            <a href="#"
+              class="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center hover:scale-110 transition-transform"
+              style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)">
+              <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+              </svg>
+            </a>
+            <a href="#"
+              class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#1877F2] flex items-center justify-center hover:scale-110 transition-transform">
+              <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-heading font-semibold text-xs sm:text-sm uppercase tracking-[.15em] text-white mb-4 sm:mb-5">
+            Quick Links</h4>
+          <ul class="space-y-2 sm:space-y-3">
+            <li><a href="#hero" class="text-gray-400 text-xs sm:text-sm hover:text-gold transition-colors">Home</a></li>
+            <li><a href="#about" class="text-gray-400 text-xs sm:text-sm hover:text-gold transition-colors">About
+                Bonnie</a></li>
+            <li><a href="#services"
+                class="text-gray-400 text-xs sm:text-sm hover:text-gold transition-colors">Services</a></li>
+            <li><a href="#gallery"
+                class="text-gray-400 text-xs sm:text-sm hover:text-gold transition-colors">Gallery</a></li>
+            <li><a href="#testimonials"
+                class="text-gray-400 text-xs sm:text-sm hover:text-gold transition-colors">Reviews</a></li>
+            <li><a href="#pricing"
+                class="text-gray-400 text-xs sm:text-sm hover:text-gold transition-colors">Pricing</a></li>
+          </ul>
+        </div>
+        <!-- Contact -->
+        <div>
+          <h4 class="font-heading font-semibold text-xs sm:text-sm uppercase tracking-[.15em] text-white mb-4 sm:mb-5">
+            Contact</h4>
+          <ul class="space-y-3 sm:space-y-4">
+            <li class="flex items-start gap-2 sm:gap-3">
+              <svg class="w-4 h-4 text-gold mt-0.5 flex-shrink-0">
+                <use href="#i-phone" />
+              </svg>
+              <a href="tel:+6584119706" class="text-gray-400 text-xs sm:text-sm hover:text-gold transition-colors">+65
+                8411 9706</a>
+            </li>
+            <li class="flex items-start gap-2 sm:gap-3">
+              <svg class="w-4 h-4 text-gold mt-0.5 flex-shrink-0">
+                <use href="#i-mail" />
+              </svg>
+              <a href="mailto:tianjunbonnie@gmail.com"
+                class="text-gray-400 text-xs sm:text-sm hover:text-gold transition-colors">tianjunbonnie@gmail.com</a>
+            </li>
+            <li class="flex items-start gap-2 sm:gap-3">
+              <svg class="w-4 h-4 text-gold mt-0.5 flex-shrink-0">
+                <use href="#i-map" />
+              </svg>
+              <span class="text-gray-400 text-xs sm:text-sm">3 Bishan Pl, #05-01 CPF Central Building, Singapore
+                579838</span>
+            </li>
+            <li class="flex items-start gap-2 sm:gap-3">
+              <svg class="w-4 h-4 text-gold mt-0.5 flex-shrink-0">
+                <use href="#i-clock" />
+              </svg>
+              <span class="text-gray-400 text-xs sm:text-sm">Open 24 Hours</span>
+            </li>
+          </ul>
+        </div>
+        <!-- Map + Newsletter -->
+        <div class="col-span-2 lg:col-span-1">
+          <h4 class="font-heading font-semibold text-xs sm:text-sm uppercase tracking-[.15em] text-white mb-4 sm:mb-5">
+            Find Us</h4>
+          <div class="rounded-xl overflow-hidden border border-white/10 mb-4 sm:mb-5 aspect-[4/3]">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.8!2d103.8488!3d1.3508!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMcKwMjEnMDIuOSJOIDEwM8KwNTAnNTUuNyJF!5e0!3m2!1sen!2ssg!4v1"
+              class="w-full h-full" style="border:0;filter:invert(90%) hue-rotate(180deg)" allowfullscreen
+              loading="lazy"></iframe>
+          </div>
+          <h4 class="font-heading font-semibold text-xs sm:text-sm uppercase tracking-[.15em] text-white mb-3">
+            Newsletter</h4>
+          <form onsubmit="handleNL(event)" class="flex gap-2">
+            <input type="email" required placeholder="Your email"
+              class="flex-1 min-w-0 bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white placeholder-gray-500 text-sm transition">
+            <button type="submit"
+              class="shimmer-btn text-dark font-heading font-semibold text-xs px-3 sm:px-4 py-2 rounded-lg hover:opacity-90 transition flex-shrink-0">
+              <svg class="w-3.5 h-3.5">
+                <use href="#i-send" />
+              </svg>
+            </button>
+          </form>
+          <p id="nlMsg" class="text-gold text-xs mt-2 hidden">Subscribed successfully!</p>
+        </div>
+      </div>
+      <div
+        class="pt-6 sm:pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
+        <p class="text-gray-500 text-[10px] sm:text-xs">&copy; 2025 SupersinProperty. All rights reserved.</p>
+        <div class="flex items-center gap-2 flex-wrap justify-center">
+          <span class="text-gray-500 text-[10px] sm:text-xs">LGBTQ+ Friendly</span>
+          <span class="w-1 h-1 rounded-full bg-gold"></span>
+          <span class="text-gray-500 text-[10px] sm:text-xs">Open 24/7</span>
+          <span class="w-1 h-1 rounded-full bg-gold"></span>
+          <span class="text-gray-500 text-[10px] sm:text-xs">Singapore</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ====== JAVASCRIPT ====== -->
+  <script>
+    // Header scroll effect
+    const hdr = document.getElementById('mainHeader');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        hdr.classList.add('bg-dark/80', 'backdrop-blur-xl', 'border-b', 'border-white/5', 'py-2', 'md:py-3');
+        hdr.classList.remove('py-4', 'md:py-5');
+      } else {
+        hdr.classList.remove('bg-dark/80', 'backdrop-blur-xl', 'border-b', 'border-white/5', 'py-2', 'md:py-3');
+        hdr.classList.add('py-4', 'md:py-5');
+      }
+    });
+
+    // Mobile menu
+    let mOpen = false;
+    function toggleMenu() {
+      mOpen = !mOpen;
+      const m = document.getElementById('mobileMenu');
+      if (mOpen) { m.classList.remove('translate-x-full'); m.classList.add('translate-x-0'); document.body.style.overflow = 'hidden' }
+      else { m.classList.remove('translate-x-0'); m.classList.add('translate-x-full'); document.body.style.overflow = '' }
+    }
+
+    // Enquiry modal
+    function openEnquiry() {
+      const m = document.getElementById('enquiryModal');
+      m.classList.remove('hidden'); m.classList.add('flex'); document.body.style.overflow = 'hidden';
+    }
+    function closeEnquiry() {
+      const m = document.getElementById('enquiryModal');
+      m.classList.remove('flex'); m.classList.add('hidden'); document.body.style.overflow = '';
+      setTimeout(() => { document.getElementById('enquiryOk').classList.add('hidden'); document.getElementById('enquiryFormWrap').classList.remove('hidden'); m.querySelector('form').reset() }, 300);
+    }
+    function submitEnquiry(e) {
+      e.preventDefault();
+      document.getElementById('enquiryFormWrap').classList.add('hidden');
+      document.getElementById('enquiryOk').classList.remove('hidden');
+    }
+
+    // RSVP modal
+    function openRSVP(name) {
+      document.getElementById('rsvpName').textContent = name;
+      const m = document.getElementById('rsvpModal');
+      m.classList.remove('hidden'); m.classList.add('flex'); document.body.style.overflow = 'hidden';
+    }
+    function closeRSVP() {
+      const m = document.getElementById('rsvpModal');
+      m.classList.remove('flex'); m.classList.add('hidden'); document.body.style.overflow = '';
+      setTimeout(() => { document.getElementById('rsvpOk').classList.add('hidden'); document.getElementById('rsvpFormWrap').classList.remove('hidden'); m.querySelector('form').reset() }, 300);
+    }
+    function submitRSVP(e) {
+      e.preventDefault();
+      document.getElementById('rsvpFormWrap').classList.add('hidden');
+      document.getElementById('rsvpOk').classList.remove('hidden');
+    }
+
+    // Testimonial slider
+    let tSlide = 0;
+    const tTrack = document.getElementById('tTrack');
+    function getVisible() { return window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1 }
+    function getTotalSlides() { return tTrack.children.length - getVisible() + 1 }
+    function buildDots() {
+      const d = document.getElementById('dots'); d.innerHTML = '';
+      const n = Math.max(1, getTotalSlides());
+      for (let i = 0; i < n; i++) { const s = document.createElement('span'); s.className = 'w-2 h-2 rounded-full transition-all duration-300 ' + (i === tSlide ? 'bg-gold' : 'bg-white/20'); d.appendChild(s) }
+    }
+    function updateSlider() {
+      const cw = tTrack.children[0].offsetWidth;
+      tTrack.style.transform = 'translateX(-' + tSlide * cw + 'px)';
+      const dots = document.getElementById('dots').children;
+      for (let i = 0; i < dots.length; i++) { dots[i].className = 'w-2 h-2 rounded-full transition-all duration-300 ' + (i === tSlide ? 'bg-gold' : 'bg-white/20') }
+    }
+    function slideT(dir) {
+      const max = Math.max(0, getTotalSlides() - 1);
+      tSlide = Math.max(0, Math.min(max, tSlide + dir));
+      updateSlider();
+    }
+    buildDots();
+    window.addEventListener('resize', () => { tSlide = Math.min(tSlide, Math.max(0, getTotalSlides() - 1)); updateSlider(); buildDots() });
+
+    // Newsletter
+    function handleNL(e) {
+      e.preventDefault();
+      const msg = document.getElementById('nlMsg'); msg.classList.remove('hidden'); e.target.reset();
+      setTimeout(() => msg.classList.add('hidden'), 3000);
+    }
+
+    // Scroll reveal
+    const obs = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis') }) }, { threshold: .1, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.sr').forEach(el => obs.observe(el));
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => { a.addEventListener('click', function (e) { e.preventDefault(); const t = document.querySelector(this.getAttribute('href')); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }) }) });
+
+    // Keyboard
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeEnquiry(); closeRSVP(); if (mOpen) toggleMenu() } });
+
+    // Resize close mobile menu
+    window.addEventListener('resize', () => { if (window.innerWidth >= 1024 && mOpen) toggleMenu() });
+  </script>
+
+</body>
+
+</html>
